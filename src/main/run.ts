@@ -188,8 +188,8 @@ async function runCommand(command: string, { parallel = false, silent }: RunOpti
             {
                 stdio: [
                     "inherit",
-                    (parallel || io.stdout as NodeJS.WriteStream !== process.stdout as NodeJS.WriteStream) ? "pipe" : "inherit",
-                    (parallel || io.stderr as NodeJS.WriteStream !== process.stderr as NodeJS.WriteStream) ? "pipe" : "inherit"
+                    (parallel || io.stdout !== process.stdout) ? "pipe" : "inherit",
+                    (parallel || io.stderr !== process.stderr) ? "pipe" : "inherit"
                 ],
                 env
             }
