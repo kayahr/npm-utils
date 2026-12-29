@@ -173,6 +173,23 @@ describe("cp", () => {
         ]);
     });
 
+    it("matches filters relative to the source directory with --cwd", async () => {
+        const dest = join(tmpDir, "dest");
+        const result = await main([
+            "--cwd", tmpDir,
+            "--recursive",
+            "--include", "*.txt",
+            "--exclude", "test2.txt",
+            "source", dest
+        ]);
+        assert.equal(result, 0);
+        assert.deepEqual(await list(dest), [
+            "deep",
+            join("deep", "deeper"),
+            "test1.txt"
+        ]);
+    });
+
     it("can copy a single file", async (t) => {
         const output = captureOutput(t);
         const result = await main([

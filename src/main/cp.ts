@@ -76,12 +76,13 @@ async function copy(patterns: string[], destination: string, { cwd, parents = fa
     }
 
     for (const source of files) {
+        const sourcePath = resolvePath(source, cwd);
         const destFile = destIsDir ? join(destination, parents ? source : basename(source)) : destination;
         const filter = async (file: string): Promise<boolean> => {
-            if (source  === file) {
+            if (sourcePath === file) {
                 return true;
             }
-            const relativeFile = (source === file || parents || cwd != null) ? file : relative(source, file);
+            const relativeFile = parents ? file : relative(sourcePath, file);
             if (verbose && (include.length > 0 || exclude.length > 0)) {
                 console.log(`Filtering '${relativeFile}'`);
             }
@@ -109,7 +110,7 @@ async function copy(patterns: string[], destination: string, { cwd, parents = fa
         if (dryRun) {
             console.log(`Would copy '${source}' to '${destFile}'`);
         } else {
-            await cp(resolvePath(source, cwd), destFile, {
+            await cp(sourcePath, destFile, {
                 filter,
                 errorOnExist: true,
                 preserveTimestamps: true,
